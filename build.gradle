@@ -1,3 +1,5 @@
+import org.gradle.api.attributes.java.TargetJvmVersion
+
 plugins {
     id 'fml-loom' version '0.1'
     id 'maven-publish'
@@ -39,24 +41,41 @@ configurations {
 }
 
 dependencies {
+    components {
+        withModule('org.moddedmite:MITE-ITE') { details ->
+            // 2.0.32 publishes Java 21 variant metadata, but all its classes target Java 17.
+            if (details.id.version == '2.0.32') {
+                details.allVariants { variant ->
+                    variant.attributes { attributes ->
+                        attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 17)
+                    }
+                }
+            }
+        }
+    }
+
     // Dependency versions are maintained in gradle.properties or alongside project-specific declarations below.
     // Use implementation for required mods, compileOnly for optional integrations,
     // and localRuntime for mods needed only in the development environment.
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-    fml "com.github.MinecraftIsTooEasy:FishModLoader:3.4.2"
-    implementation "com.github.MinecraftIsTooEasy:FishModLoader:3.4.2"
+    fml "com.github.MinecraftIsTooEasy:FishModLoader:3.4.3"
+    implementation "com.github.MinecraftIsTooEasy:FishModLoader:3.4.3"
 
     implementation "com.github.MinecraftIsTooEasy:ManyLib:2.3.1"
     implementation "com.github.MinecraftIsTooEasy:ModMenu:10.1.1"
-    implementation "com.github.MinecraftIsTooEasy:RustedIronCore:1.5.3"
+    implementation "org.moddedmite:rusted-iron-core:1.6.2"
 
     localRuntime "com.github.MinecraftIsTooEasy:Gson:2.10.1"
     localRuntime "com.github.MinecraftIsTooEasy:FastUtil:8.5.12"
-    implementation "com.github.MinecraftIsTooEasy:EMI:1.1.26"
+    implementation "com.github.MinecraftIsTooEasy:EMI:1.1.27"
 
-    implementation "com.github.MinecraftIsTooEasy:MITE-ITE:2.0.27"
+    implementation "org.moddedmite:MITE-ITE:2.0.32"
+
+    localRuntime "org.moddedmite:modern-mite:3.8.4"
+    localRuntime "org.moddedmite:omc:3.0.2"
+    localRuntime "org.moddedmite:ommc:1.4.6"
 }
 
 def fmlResolvedFile = configurations.fml.singleFile

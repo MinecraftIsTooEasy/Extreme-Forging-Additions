@@ -20,7 +20,9 @@ Tool and armor modifier weights can also be configured individually. Higher weig
 
 ## Requirements
 
-- FishModLoader `>= 3.0.0`
+- FishModLoader `>= 3.4.0`
 - ManyLib `>= 2.3.0`
-- Rusted Iron Core `>= 1.5.0`
-- MITE-ITE `>= 2.0.27`
+- Rusted Iron Core `>= 1.5.9`
+- MITE-ITE `>= 2.0.32`
+
+The forging integration uses ITE's `mite_ite` plugin entrypoint to register a recipe provider and forging listener. It requires the forging context and dynamic slot APIs introduced in newer ITE versions; this build does not support ITE 2.0.27. Forging modes retain their existing saved values and network synchronization.
